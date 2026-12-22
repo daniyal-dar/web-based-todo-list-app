@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo list</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <section class="container">
+
+        <!-- App heading -->
+        <h1 class="mainHeading">Todo list web app</h1>
+
+        <!-- Card container -->
+        <div class="cardContainer">
+            <!-- Current task list -->
+            <div class="card currentCard">
+                <h3>Current Task</h3>
+                <ul class="taskList">
+                    <!-- Tasks will be appended here dynamically -->
+                </ul>
+            </div>
+
+            <!-- Pending task list -->
+            <div class="card pendingCard">
+                <h3>Pending Task</h3>
+                <ul class="taskList">
+                    <!-- Tasks will be appended here dynamically -->
+                </ul>
+            </div>
+
+            <!-- Completed task list -->
+            <div class="card completeCard">
+                <h3>Completed Task</h3>
+                <ul class="taskList">
+                    <!-- Tasks will be appended here dynamically -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Task Entry Bar -->
+        <div class="taskEntryContainer">
+            <input type="text" placeholder="Enter task" class="inputTask">
+            <input type="button" value="Add Task" class="btn addTaskBtn">
+        </div>
+
+        <!-- modal overlay backdrop wrapper for dark dimmed background -->
+        <div class="modalOverlay" id="modalOverlay">
+            <div class="moduleConfirmation">
+                <h3 class="confirmationTxt">Are you sure to delete task?</h3>
+                <div class="btnHolder">
+                    <input type="button" value="Cancel" class="btn cancelBtn">
+                    <input type="button" value="Delete" class="btn delBtn">
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

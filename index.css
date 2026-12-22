@@ -1,0 +1,264 @@
+/* Global property resetting */
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+/* Declaring variables */
+:root {
+  /* Main Layout */
+  --color-app-background: #e5e8e8;
+  --color-main-heading: #1b365d;
+
+  /* Task Cards (Columns) */
+  --color-card-title: #2c3e50;
+  --color-card-current-bg: #d6eaf8;
+  --color-card-pending-bg: #fcf3cf;
+  --color-card-completed-bg: #d5f5e3;
+
+  /* Task Items */
+  --color-task-text: #2c3e50;
+  --color-task-delete-icon: #900c3f;
+
+  /* Input Field Colors */
+  --color-input-bg: #ffffff;
+  --color-input-border: #cbd5e1; 
+  --color-input-focus-border: #16a085;
+
+  /* Task Entry Controls */
+  --color-button-add-bg: #16a085;
+  --color-button-txt: white;
+
+  /* Confirmation Modal */
+  --color-modal-text: #721c24;
+  --color-button-cancel-bg: #e2e3e5;
+  --color-button-delete-bg: #e74c3c;
+  --color-modal-bg: white;
+
+  /* Main Layout */
+  --font-size-main-heading: 32px;
+
+  /* Task Cards (Columns) */
+  --font-size-card-title: 20px;
+
+  /* Task Items */
+  --font-size-task-text: 16px;
+
+  /* Task Entry Controls & Modal */
+  --font-size-input-text: 15px;
+  --font-size-button-text: 15px;
+  --font-size-modal-title: 18px;
+
+  --font-family-main: 'Inter', sans-serif;
+}
+
+/* Setting up the background color */
+body {
+    background-color: var(--color-app-background);
+    font-family: var(--font-family-main);
+}
+
+/* Setting up the app container */
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Styling main heading of the app */
+.mainHeading {
+    color: var(--color-main-heading);
+    font-size: var(--font-size-main-heading);
+    margin: 40px 0px 20px 0px; 
+}
+
+/* Styling list cards */
+.cardContainer {
+    display: flex;
+    gap: 20px; 
+    justify-content: center;
+    margin: 30px 0px;
+    width: 100%;
+}
+
+/* Shared card styles */
+.card {
+    color: var(--color-card-title);
+    border-radius: 16px; 
+    width: 320px;
+    min-height: 350px;
+    height: auto;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.currentCard {
+    background-color: var(--color-card-current-bg);
+}
+
+.pendingCard {
+    background-color: var(--color-card-pending-bg);
+}
+
+.completeCard {
+    background-color: var(--color-card-completed-bg);
+}
+
+.card h3 {
+    font-size: var(--font-size-card-title);
+    padding: 12px 0px;
+    margin-bottom: 10px;
+}
+
+li{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.deleteTaskBtn{
+    padding: 0px 5px;
+    background-color: var(--color-button-delete-bg);
+    border: 0px;
+    border-radius: 10px;
+    color: var(--color-button-txt);
+}
+
+.taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-height: 250px;
+  height: 100%;
+}
+
+/* Style applied to the item while it's being dragged */
+.taskItem.dragging {
+  opacity: 0.5;
+  border: 2px dashed #16a085;
+}
+
+/* Styling the add task elements */
+.taskEntryContainer {
+    margin: 20px 0px 40px 0px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.inputTask {
+    width: 320px;
+    height: 48px;
+    font-size: var(--font-size-input-text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--color-input-border);
+    background-color: var(--color-input-bg);
+    outline: none;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.inputTask:focus {
+    border-color: var(--color-input-focus-border);
+    box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.15);
+}
+
+/* Generic button styling */
+.btn {
+    height: 48px;
+    padding: 0 24px;
+    font-size: var(--font-size-button-text);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.addTaskBtn {
+    background-color: var(--color-button-add-bg);
+    color: var(--color-button-txt);
+}
+
+.addTaskBtn:hover {
+    opacity: 0.9;
+}
+
+/* Dark overlay backdrop wrapper for Modal */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    
+    /* Hide modal by default */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Class to show modal when triggered by JavaScript */
+.modalOverlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Modal box styling */
+.moduleConfirmation {
+    border-radius: 12px;
+    background-color: var(--color-modal-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.confirmationTxt {
+    color: var(--color-modal-text);
+    font-size: var(--font-size-modal-title);
+    margin-bottom: 20px;
+}
+
+.btnHolder {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: center;
+    width: 100%;
+}
+
+.cancelBtn {
+    background-color: var(--color-button-cancel-bg); 
+    color: var(--color-card-title);
+}
+
+.delBtn {
+    background-color: var(--color-button-delete-bg);
+    color: var(--color-button-txt);
+}
