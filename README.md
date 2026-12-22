@@ -57,6 +57,6 @@ web-based-todo-list-app/
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/daniyal-dar/web-based-todo-list-app.git](https://github.com/daniyal-dar/web-based-todo-list-app.git)
+   git clone https://github.com/daniyal-dar/web-based-todo-list-app.git
    ```
 2. **Open the project:** Navigate into the folder and open `index.html` in your browser (or run via a local dev server).
