@@ -60,3 +60,19 @@ web-based-todo-list-app/
    git clone https://github.com/daniyal-dar/web-based-todo-list-app.git
    ```
 2. **Open the project:** Navigate into the folder and open `index.html` in your browser (or run via a local dev server).
+
+---
+
+## 🤝 Contribution & Feedback
+
+We believe great projects are built by communities. Your input is valuable!
+
+- **Found a bug?** Please open an issue on the [GitHub repository](https://github.com/daniyal-dar/tic_tac_toe).
+- **Have a suggestion?** We'd love to hear it! Feel free to open a feature request or even submit a pull request with your improvements.
+- **Just want to say hi?** Connect with the developer, [daniyal-dar](https://www.linkedin.com/in/daniyaldar/), on Linkedin.
+
+Thank you for checking out our project. We hope you enjoy playing it as much as we enjoyed building it!
+
+---
+
+**Made with ❤️ and a lot of ☕**
